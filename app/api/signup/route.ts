@@ -1,6 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Pool } from "pg";
 
+// Helper to extract DB host for debugging (non-sensitive)
+function getDbHost(conn?: string | undefined): string | null {
+  if (!conn) return null;
+  try {
+    const u = new URL(conn);
+    return u.hostname;
+  } catch {
+    const m = conn.match(/@([^/:]+)/);
+    return m ? m[1] : null;
+  }
+}
+
+const dbHost = getDbHost(process.env.DATABASE_URL);
+console.info("DBG: DATABASE_URL defined?", !!process.env.DATABASE_URL);
+console.info("DBG: DB host:", dbHost);
+
+// Early exit if misconfigured (helps prevent localhost fallback)
+if (!process.env.DATABASE_URL) {
+  console.error("❌ DATABASE_URL not set in environment. Check Vercel settings.");
+  throw new Error("DATABASE_URL not set");
+}
+if (dbHost === "127.0.0.1" || dbHost === "localhost") {
+  console.error("❌ DATABASE_URL points to localhost. Use your Supabase connection string.");
+  throw new Error("DATABASE_URL misconfigured (localhost)");
+}
+
 // Initialize database pool
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -52,7 +78,6 @@ GROUP BY DATE_TRUNC('day', created_at)
 ORDER BY signup_date DESC;
 `;
 
-// Runs once per cold start — ensures DB schema exists
 async function ensureSchema() {
   const client = await pool.connect();
   try {
@@ -64,14 +89,12 @@ async function ensureSchema() {
 
 let schemaReady: Promise<void> | null = null;
 
-// Type for incoming request
 interface SignupRequest {
   email: string;
   postalCode: string;
   maxMileage: number;
 }
 
-// Validate input
 function validateSignupData(data: any): data is SignupRequest {
   return (
     typeof data.email === "string" &&
@@ -85,7 +108,7 @@ function validateSignupData(data: any): data is SignupRequest {
 }
 
 export async function POST(request: NextRequest) {
-  if (!schemaReady) schemaReady = ensureSchema(); // initialize schema once
+  if (!schemaReady) schemaReady = ensureSchema();
   await schemaReady;
 
   try {
@@ -95,7 +118,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { email, postalCode, maxMileage } = body;
-    const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(email)) {
       return NextResponse.json(
@@ -106,7 +129,6 @@ export async function POST(request: NextRequest) {
 
     const client = await pool.connect();
     try {
-      // Check existing email
       const existing = await client.query(
         "SELECT id FROM users WHERE email = $1",
         [email]
@@ -119,7 +141,6 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // Insert user
       const result = await client.query(
         "INSERT INTO users (email, postal_code, max_mileage) VALUES ($1, $2, $3) RETURNING id, created_at",
         [email, postalCode, maxMileage]
