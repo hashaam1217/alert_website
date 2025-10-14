@@ -151,6 +151,7 @@ export default function Home() {
                 placeholder="email@example.com"
                 disabled={isLoading}
               />
+
               {errors.email && (
                 <p className="mt-1 text-sm text-red-600 dark:text-red-400 fade-in">
                   {errors.email}
