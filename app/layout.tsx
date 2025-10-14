@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Signup Form - Next.js App",
-  description: "A modern signup form with location preferences",
+  title: "Event Alerter Prototype",
+  description: "Prototype of service that notifies you of new hearings in your area",
 };
 
 export default function RootLayout({

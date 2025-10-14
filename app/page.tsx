@@ -114,19 +114,19 @@ export default function Home() {
       <main className="flex flex-col gap-8 row-start-2 items-center max-w-md w-full">
         {/* Header */}
         <div className="text-center mb-4">
-          <Image
-            className="dark:invert mx-auto mb-6"
-            src="/next.svg"
-            alt="Next.js logo"
-            width={180}
-            height={38}
-            priority
-          />
+          {/*<Image*/}
+          {/*  className="dark:invert mx-auto mb-6"*/}
+          {/*  src="/next.svg"*/}
+          {/*  alt="Next.js logo"*/}
+          {/*  width={180}*/}
+          {/*  height={38}*/}
+          {/*  priority*/}
+          {/*/>*/}
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Join Our Service
+            Sign up for the Event Alerter!
           </h1>
           <p className="text-gray-600 dark:text-gray-300">
-            Sign up to be notified when we\'re available in your area
+            You will be alerted while email when there is a hearing in your area!
           </p>
         </div>
 
@@ -148,7 +148,7 @@ export default function Home() {
                     ? "border-red-500 bg-red-50 dark:bg-red-900/20" 
                     : "border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700"
                 } text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400`}
-                placeholder="your.email@example.com"
+                placeholder="email@example.com"
                 disabled={isLoading}
               />
               {errors.email && (
@@ -173,7 +173,7 @@ export default function Home() {
                     ? "border-red-500 bg-red-50 dark:bg-red-900/20" 
                     : "border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700"
                 } text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400`}
-                placeholder="V6B 1A1 or 90210"
+                placeholder="90210"
                 disabled={isLoading}
               />
               {errors.postalCode && (
@@ -217,7 +217,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                How far are you willing to travel for our service?
+                How far will you be willing to travel to attend a hearing?
               </p>
               {errors.maxMileage && (
                 <p className="mt-1 text-sm text-red-600 dark:text-red-400 fade-in">
@@ -272,59 +272,59 @@ export default function Home() {
         {/* Additional Info */}
         <div className="text-center text-sm text-gray-500 dark:text-gray-400 max-w-sm">
           <p>
-            We\'ll use your location to notify you when our service becomes available in your area. 
+            We'll use your Zip-Code to notify you when there is a hearing in your area.
             Your information will be kept secure and private.
           </p>
         </div>
       </main>
 
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center text-sm text-gray-500 dark:text-gray-400">
-        <a
-          className="flex items-center gap-2 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
-          href="https://nextjs.org/learn"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
-          href="https://vercel.com/templates?framework=next.js"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
-          href="https://nextjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      {/*<footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center text-sm text-gray-500 dark:text-gray-400">*/}
+      {/*  <a*/}
+      {/*    className="flex items-center gap-2 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"*/}
+      {/*    href="https://nextjs.org/learn"*/}
+      {/*    target="_blank"*/}
+      {/*    rel="noopener noreferrer"*/}
+      {/*  >*/}
+      {/*    <Image*/}
+      {/*      aria-hidden*/}
+      {/*      src="/file.svg"*/}
+      {/*      alt="File icon"*/}
+      {/*      width={16}*/}
+      {/*      height={16}*/}
+      {/*    />*/}
+      {/*    Learn*/}
+      {/*  </a>*/}
+      {/*  <a*/}
+      {/*    className="flex items-center gap-2 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"*/}
+      {/*    href="https://vercel.com/templates?framework=next.js"*/}
+      {/*    target="_blank"*/}
+      {/*    rel="noopener noreferrer"*/}
+      {/*  >*/}
+      {/*    <Image*/}
+      {/*      aria-hidden*/}
+      {/*      src="/window.svg"*/}
+      {/*      alt="Window icon"*/}
+      {/*      width={16}*/}
+      {/*      height={16}*/}
+      {/*    />*/}
+      {/*    Examples*/}
+      {/*  </a>*/}
+      {/*  <a*/}
+      {/*    className="flex items-center gap-2 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"*/}
+      {/*    href="https://nextjs.org"*/}
+      {/*    target="_blank"*/}
+      {/*    rel="noopener noreferrer"*/}
+      {/*  >*/}
+      {/*    <Image*/}
+      {/*      aria-hidden*/}
+      {/*      src="/globe.svg"*/}
+      {/*      alt="Globe icon"*/}
+      {/*      width={16}*/}
+      {/*      height={16}*/}
+      {/*    />*/}
+      {/*    Go to nextjs.org →*/}
+      {/*  </a>*/}
+      {/*</footer>*/}
     </div>
   );
 }
