@@ -27,7 +27,34 @@ function validateSignupData(data: any): data is SignupRequest {
   );
 }
 
+const ALLOWED_ORIGINS = ["https://rhysbyers.ca", "https://www.rhysbyers.ca"];
+
+function corsHeaders(request: NextRequest): Record<string, string> {
+  const origin = request.headers.get("origin");
+  if (!origin || !ALLOWED_ORIGINS.includes(origin)) {
+    return {};
+  }
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin",
+  };
+}
+
+export async function OPTIONS(request: NextRequest) {
+  return new NextResponse(null, { status: 204, headers: corsHeaders(request) });
+}
+
 export async function POST(request: NextRequest) {
+  const response = await handleSignup(request);
+  for (const [name, value] of Object.entries(corsHeaders(request))) {
+    response.headers.set(name, value);
+  }
+  return response;
+}
+
+async function handleSignup(request: NextRequest) {
   try {
     const body = await request.json();
 

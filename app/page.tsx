@@ -9,6 +9,8 @@ interface FormData {
   maxMileage: number;
 }
 
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
+
 interface FormErrors {
   email?: string;
   postalCode?: string;
@@ -69,7 +71,7 @@ export default function Home() {
     setSubmitStatus({ type: null, message: "" });
 
     try {
-      const response = await fetch("/api/signup", {
+      const response = await fetch(`${API_BASE}/api/signup`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -114,6 +116,14 @@ export default function Home() {
       <main className="flex flex-col gap-8 row-start-2 items-center max-w-md w-full">
         {/* Header */}
         <div className="text-center mb-4">
+          <Image
+            className="mx-auto mb-6 h-40 w-40 rounded-full object-cover shadow-lg ring-4 ring-white dark:ring-gray-700"
+            src="/photo.jpg"
+            alt="Smiling person in a black t-shirt sitting on a couch"
+            width={160}
+            height={160}
+            priority
+          />
           {/*<Image*/}
           {/*  className="dark:invert mx-auto mb-6"*/}
           {/*  src="/next.svg"*/}
